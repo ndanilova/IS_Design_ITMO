@@ -1,8 +1,7 @@
 from flask import Blueprint, request, jsonify
+from system_state import SYSTEM_STATE
 
 system_bp = Blueprint("system", __name__)
-
-SYSTEM_STATE = {"enabled": True}
 
 @system_bp.route("/status", methods=["GET"])
 def status():

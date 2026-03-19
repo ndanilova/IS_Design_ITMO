@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Dashboard from "./pages/Dashboard";
+import Devices from "./pages/Devices";
+import Events from "./pages/Events";
+import Notifications from "./pages/Notifications";
+import Navbar from "./components/Navbar";
 
 function App() {
+  const [page, setPage] = useState("dashboard");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Navbar setPage={setPage} />
+
+      {page === "dashboard" && <Dashboard />}
+      {page === "devices" && <Devices />}
+      {page === "events" && <Events />}
+      {page === "notifications" && <Notifications />}
     </div>
   );
 }

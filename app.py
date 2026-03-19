@@ -1,8 +1,7 @@
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 
-db = SQLAlchemy()
+from extensions import db
 
 def create_app():
     app = Flask(__name__)
@@ -10,7 +9,8 @@ def create_app():
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)
-    CORS(app)
+
+    CORS(app, resources={r"/api/*": {"origins": "*"}})
 
     from routes.auth import auth_bp
     from routes.devices import devices_bp
@@ -25,6 +25,8 @@ def create_app():
     app.register_blueprint(system_bp, url_prefix="/api/system")
 
     with app.app_context():
+        # Ensure models are registered before create_all
+        import models  # noqa: F401
         db.create_all()
 
     return app
@@ -32,4 +34,4 @@ def create_app():
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)

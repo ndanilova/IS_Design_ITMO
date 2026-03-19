@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from models import Device
-from app import db
+from extensions import db
 
 devices_bp = Blueprint("devices", __name__)
 
@@ -24,4 +24,30 @@ def add_device():
     db.session.add(device)
     db.session.commit()
 
-    return jsonify({"message": "Device added"})
+    return jsonify({
+        "id": device.id,
+        "name": device.name,
+        "type": device.type,
+        "status": device.status,
+        "location": device.location,
+    }), 201
+
+
+@devices_bp.route("/<int:device_id>", methods=["PATCH"])
+def update_device(device_id: int):
+    data = request.json or {}
+    device = Device.query.get_or_404(device_id)
+
+    # allow updating status (and optionally other fields)
+    for field in ("name", "type", "status", "location"):
+        if field in data and data[field] is not None:
+            setattr(device, field, data[field])
+
+    db.session.commit()
+    return jsonify({
+        "id": device.id,
+        "name": device.name,
+        "type": device.type,
+        "status": device.status,
+        "location": device.location,
+    })
