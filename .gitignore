@@ -1,0 +1,103 @@
+# Виртуальное окружение Python
+venv/
+.env
+.flaskenv
+.python-version
+
+# Python кэш и временные файлы
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+*.egg
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+.pip
+
+# База данных и инстанс Flask
+instance/
+*.db
+*.sqlite
+*.sqlite3
+flask_session/
+
+# React frontend
+safehome-frontend/node_modules/
+safehome-frontend/build/
+safehome-frontend/.env
+safehome-frontend/.env.local
+safehome-frontend/.env.*.local
+safehome-frontend/package-lock.json
+safehome-frontend/yarn.lock
+safehome-frontend/npm-debug.log*
+safehome-frontend/yarn-debug.log*
+safehome-frontend/yarn-error.log*
+safehome-frontend/.pnp
+safehome-frontend/.pnp.js
+safehome-frontend/.yarn/install-state.gz
+safehome-frontend/coverage/
+safehome-frontend/.eslintcache
+safehome-frontend/.cache
+safehome-frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dataSources.xml
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/*.iws
+.idea/modules.xml
+.idea/vcs.xml
+.idea/jsLibraryMappings.xml
+.idea/libraries/
+
+# Логи
+*.log
+*.log.*
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Секреты и ключи
+*.pem
+*.key
+*.crt
+.secrets/
+secrets/
+
+# Временные файлы
+tmp/
+temp/
+uploads/
+/media/
+/static/uploads/
+/static/media/
+
+# Файлы, которые могут генерироваться при запуске
+*.pid
+*.pid.lock
+
+# Если используете Docker
+docker-compose.override.yml
+*.pid

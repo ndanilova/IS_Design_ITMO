@@ -1,14 +1,15 @@
-from flask import Blueprint, jsonify
-from models import Notification
+from flask import Blueprint, request, jsonify
 
-notifications_bp = Blueprint("notifications", __name__)
+system_bp = Blueprint("system", __name__)
 
-@notifications_bp.route("", methods=["GET"])
-def get_notifications():
-    notifications = Notification.query.all()
+SYSTEM_STATE = {"enabled": True}
 
-    return jsonify([{
-        "id": n.id,
-        "message": n.message,
-        "status": n.status
-    } for n in notifications])
+@system_bp.route("/status", methods=["GET"])
+def status():
+    return jsonify(SYSTEM_STATE)
+
+@system_bp.route("/toggle", methods=["POST"])
+def toggle():
+    data = request.json
+    SYSTEM_STATE["enabled"] = data["enabled"]
+    return jsonify(SYSTEM_STATE)
